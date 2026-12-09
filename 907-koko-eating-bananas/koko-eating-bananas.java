@@ -1,26 +1,36 @@
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
-        int l=1;
-        int r=0;
-        for(int p:piles){
-            if(p>r){
-                r=p;
-            }
+        int r = findMax(piles, 0);
+        return binarySearch(piles,h,1,r);
+    }
+
+    private int binarySearch(int[] piles, int h, int l, int r) {
+        if (l>r) {
+            return l;
         }
-        int ans=r;
-        while(l<=r){
-            int m=l+(r-l)/2;
-            long hrs=0;
-            for(int p:piles){
-                hrs+=(p+m-1)/m;
-            }
-            if(hrs<=h){
-                ans=m;
-                r=m-1;
-            }else{
-                l=m+1;
-            }
+
+        int m=l+(r-l)/2;
+        long hrs=totalHours(piles, m, 0);
+
+        if (hrs<=h) {
+            return binarySearch(piles,h,l,m-1);
+        } else {
+            return binarySearch(piles, h,m+1,r);
         }
-        return ans;
+    }
+
+    private long totalHours(int[] piles, int k, int idx) {
+        if (idx == piles.length) {
+            return 0;
+        }
+        return (long) (piles[idx] + k - 1) / k + totalHours(piles, k, idx + 1);
+    }
+
+    private int findMax(int[] piles, int idx) {
+        if (idx == piles.length - 1) {
+            return piles[idx];
+        }
+        int nextMax = findMax(piles, idx + 1);
+        return piles[idx] > nextMax ? piles[idx] : nextMax;
     }
 }
