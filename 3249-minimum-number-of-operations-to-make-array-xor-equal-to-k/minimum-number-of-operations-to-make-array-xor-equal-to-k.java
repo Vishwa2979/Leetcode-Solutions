@@ -4,6 +4,7 @@ class Solution {
         for(int val:nums){
             temp^=val;
         }
-        return Integer.bitCount(temp^k);
+        int ans=temp^k;
+        return Integer.bitCount(ans);
     }
 }
